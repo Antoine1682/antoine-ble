@@ -43,6 +43,7 @@ try {
   });
   const page = await browser.newPage({ acceptDownloads: true, viewport: { width: 1280, height: 900 } });
   await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'networkidle' });
+  await page.click('#accept-disclaimer');
   await page.fill('#name', 'Lukas');
   await page.screenshot({ path: shot, fullPage: true });
 
