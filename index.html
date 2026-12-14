@@ -3,7 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AntoineBLE-Dev</title>
+    <title>AntoineBLE-Dev</title>
+    <script>
+      try {
+        if (sessionStorage.getItem('antoine-ble-disclaimer') === '1') {
+          document.documentElement.classList.add('disclaimer-ok');
+        }
+      } catch (e) { /* sessionStorage kann gesperrt sein */ }
+    </script>
   <style>
     :root {
       color-scheme: dark;
@@ -98,7 +105,7 @@
       border-color: rgba(142, 231, 255, 0.7);
       box-shadow: 0 0 0 4px rgba(142, 231, 255, 0.12);
     }
-    button {
+    #go, #accept-disclaimer {
       width: 100%;
       height: 3.2rem;
       margin-top: 0.75rem;
@@ -112,8 +119,8 @@
       letter-spacing: -0.02em;
       cursor: pointer;
     }
-    button:hover { background: #f3fbff; }
-    button:disabled { opacity: 0.45; cursor: default; }
+    #go:hover, #accept-disclaimer:hover { background: #f3fbff; }
+    #go:disabled { opacity: 0.45; cursor: default; }
     #status, #err {
       min-height: 1.25em;
       margin: 0.85rem 0 0;
@@ -140,9 +147,165 @@
       .brand { font-size: 0.95rem; }
       .card { padding: 1.35rem 1.1rem 1.2rem; border-radius: 1.3rem; }
     }
+    html:not(.disclaimer-ok) body { overflow: hidden; }
+    .disclaimer {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background: rgba(4, 5, 8, 0.78);
+      backdrop-filter: blur(10px);
+    }
+    html.disclaimer-ok .disclaimer { display: none; }
+    .disclaimer-card {
+      width: min(38rem, 100%);
+      max-height: min(88vh, 44rem);
+      display: flex;
+      flex-direction: column;
+      padding: 1.45rem 1.35rem 1.15rem;
+      border: 1px solid var(--line);
+      border-radius: 1.6rem;
+      background: #101218;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+    }
+    .disclaimer-card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+    .disclaimer-body {
+      overflow: auto;
+      padding-right: 0.2rem;
+      color: rgba(244, 246, 248, 0.86);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .disclaimer-body p { margin: 0 0 0.85rem; }
+    .disclaimer-body h3 {
+      margin: 1rem 0 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .disclaimer-card button { flex-shrink: 0; margin-top: 0.9rem; }
+    .gallery {
+      width: min(68rem, 100%);
+      margin: 0 auto;
+      padding: 0.5rem 1.25rem 3.5rem;
+    }
+    .gallery h2 {
+      margin: 0 0 1rem;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+      gap: 0.85rem;
+    }
+    .shot {
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 1.15rem;
+      background: var(--card);
+      overflow: hidden;
+    }
+    .shot button {
+      display: block;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    .shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 828 / 1180;
+      object-fit: contain;
+      background: #000;
+    }
+    .shot figcaption {
+      padding: 0.6rem 0.75rem 0.75rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 4.2rem 0.7rem 1.2rem;
+      background: rgba(7, 8, 12, 0.96);
+    }
+    .lightbox[hidden] { display: none; }
+    .lightbox figure {
+      margin: 0;
+      min-width: 0;
+      text-align: center;
+    }
+    .lightbox img {
+      max-width: 100%;
+      max-height: min(72vh, 40rem);
+      border-radius: 1rem;
+      background: #000;
+    }
+    .lightbox figcaption {
+      margin-top: 0.7rem;
+      font-size: 1rem;
+      font-weight: 650;
+    }
+    .lightbox-close,
+    .lightbox-nav {
+      width: 2.7rem;
+      height: 2.7rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(16, 18, 24, 0.86);
+      color: var(--ink);
+      font: inherit;
+      font-size: 1.45rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 0.9rem;
+      right: 0.9rem;
+    }
+    .lightbox-nav:hover, .lightbox-close:hover { border-color: rgba(142, 231, 255, 0.7); }
   </style>
 </head>
 <body>
+  <div class="disclaimer" id="disclaimer" role="dialog" aria-modal="true" aria-labelledby="disclaimer-title">
+    <div class="disclaimer-card">
+      <h2 id="disclaimer-title">Legal Disclaimer</h2>
+      <div class="disclaimer-body">
+        <p>Diese Seite erzeugt im Browser eine Firmware-Datei für das Display eines Ninebot Max G3, und zwar nur für BLE 0.4.5. Die Datei ist experimentell. Sie wurde nicht auf einem Roller geflasht und nicht im Straßenverkehr geprüft. Ich bin eine Privatperson und nicht der Hersteller.</p>
+        <h3>Dein Risiko</h3>
+        <p>Wenn du die Datei aufspielst, tust du das auf eigene Gefahr und mit deinen eigenen Werkzeugen. Dabei kann das Display, die Elektronik oder der Roller beschädigt werden. Geschwindigkeit, Akkustand und andere Anzeigen können falsch sein. Funktionen können ausfallen. Die Garantie, die Betriebserlaubnis und der Versicherungsschutz können wegfallen. Ein Unfall kann Sachschäden und Verletzungen verursachen. Ob du eine geänderte Firmware im öffentlichen Straßenverkehr benutzen darfst, musst du selbst klären. Diese Seite ist keine Rechtsberatung.</p>
+        <h3>Haftung</h3>
+        <p>Soweit das Gesetz das zulässt, hafte ich nicht für Schäden aus der Nutzung dieser Seite oder der erzeugten Datei. Das betrifft insbesondere Sach- und Vermögensschäden bei leichter Fahrlässigkeit. Nicht ausschließen lässt sich die Haftung für Schäden an Leben, Körper oder Gesundheit, für Vorsatz und grobe Fahrlässigkeit sowie für Ansprüche nach dem Produkthaftungsgesetz. Ein Knopf auf einer Webseite hebt diese gesetzlichen Grenzen nicht auf.</p>
+        <p>Mit „Akzeptieren“ bestätigst du, dass du das gelesen und verstanden hast, mindestens 18 Jahre alt bist oder die Zustimmung einer sorgeberechtigten Person hast, die Datei nur auf eigene Verantwortung und nur für ein Ninebot Max G3 mit BLE 0.4.5 verwendest und die Risiken selbst trägst.</p>
+      </div>
+      <button id="accept-disclaimer" type="button">Akzeptieren</button>
+    </div>
+  </div>
   <div class="glow" aria-hidden="true"></div>
   <p class="brand">AntoineBLE-Dev</p>
   <main>
@@ -157,6 +320,51 @@
     </section>
     <p class="notice">Diese Seite ist kostenlos!!! Wenn jemand dir dieses Display für Geld verkauft hat bitte melden bei: <a href="https://www.tiktok.com/@ant0ine211">tiktok.com/@ant0ine211</a></p>
   </main>
+  <section class="gallery" aria-labelledby="gallery-title">
+    <h2 id="gallery-title">Bilder:</h2>
+    <div id="gallery-grid" class="gallery-grid"></div>
+  </section>
+  <div id="lightbox" class="lightbox" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Schließen">×</button>
+    <button type="button" class="lightbox-nav" id="lightbox-prev" aria-label="Vorheriges Bild">‹</button>
+    <figure>
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav" id="lightbox-next" aria-label="Nächstes Bild">›</button>
+  </div>
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/gallery.js"></script>
+  <script>
+    (function () {
+      var key = 'antoine-ble-disclaimer';
+      var gate = document.getElementById('disclaimer');
+      var main = document.querySelector('main');
+      var brand = document.querySelector('.brand');
+      var gallery = document.querySelector('.gallery');
+      var button = document.getElementById('accept-disclaimer');
+      function setLocked(locked) {
+        if (main) main.inert = locked;
+        if (brand) brand.inert = locked;
+        if (gallery) gallery.inert = locked;
+      }
+      function openSite() {
+        document.documentElement.classList.add('disclaimer-ok');
+        setLocked(false);
+      }
+      setLocked(true);
+      try {
+        if (sessionStorage.getItem(key) === '1') {
+          openSite();
+          return;
+        }
+      } catch (e) { /* ohne Speicher bleibt das Fenster stehen */ }
+      button.addEventListener('click', function () {
+        try { sessionStorage.setItem(key, '1'); } catch (e) { /* trotzdem weiterlassen */ }
+        openSite();
+      });
+      button.focus();
+    })();
+  </script>
 </body>
 </html>
