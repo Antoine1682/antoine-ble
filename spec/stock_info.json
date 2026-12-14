@@ -1,0 +1,16 @@
+{
+    "schemaVersion": 1,
+    "firmware": {
+        "displayName": "FIRM_0.4.5 BLE 0.4.5 Compat",
+        "model": "g3",
+        "enforceModel": false,
+        "type": "BLE",
+        "compatible": [
+            "g3_BLE"
+        ],
+        "encryption": "encrypted",
+        "md5": {
+            "enc": "2c3dad4d963d4ea1c71e0db2f1e60326"
+        }
+    }
+}
