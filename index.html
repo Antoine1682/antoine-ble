@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Name eingeben</title>
+  <style>
+    html, body { margin: 0; background: #000; color: #fff; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Montserrat, "Segoe UI", sans-serif;
+    }
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem 2.5rem;
+      width: min(48rem, 100%);
+      box-sizing: border-box;
+    }
+    h1 { font-weight: 600; font-size: 1.7rem; margin: 0 0 1rem; }
+    input {
+      background: #000;
+      color: #fff;
+      border: 1px solid #fff;
+      font: inherit;
+      font-size: 1.25rem;
+      padding: 0.45rem 0.7rem;
+      width: min(18rem, 100%);
+      text-align: center;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 0.9rem;
+      background: #fff;
+      color: #000;
+      border: 0;
+      font: inherit;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 0.5rem 1.3rem;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.45; cursor: default; }
+    #status, #err {
+      min-height: 1.3em;
+      margin: 0.7rem 0 0;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+    #err { color: #ff6b6b; }
+    .notice {
+      margin: 2.4rem 0 0;
+      text-align: center;
+      font-size: clamp(1.55rem, 4.2vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    .notice a { color: #fff; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="title">Name eingeben</h1>
+    <input id="name" type="text" aria-labelledby="title" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button id="go" type="button">Erstellen</button>
+    <p id="status"></p>
+    <p id="err" role="alert"></p>
+    <p class="notice">Diese Seite ist kostenlos!!! Wenn jemand dir dieses Display für Geld verkauft hat bitte melden bei: <a href="https://www.tiktok.com/@ant0ine211">tiktok.com/@ant0ine211</a></p>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
