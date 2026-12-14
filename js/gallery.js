@@ -4,8 +4,10 @@ const images = [
   { src: 'assets/previews/home_eco.png', caption: 'Eco' },
   { src: 'assets/previews/home_drive.png', caption: 'Drive' },
   { src: 'assets/previews/home_sport.png', caption: 'Sport' },
+  { src: 'assets/previews/mode_popup_sport.png', caption: 'Modus-Popup' },
   { src: 'assets/previews/charge_64pct.png', caption: 'Laden' },
   { src: 'assets/previews/pin_code_screen.png', caption: 'Code-Bildschirm' },
+  { src: 'assets/previews/pin_code_combo.png', caption: 'Code mit Tastenkombi' },
 ];
 
 const grid = document.getElementById('gallery-grid');
