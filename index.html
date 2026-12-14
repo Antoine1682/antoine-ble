@@ -143,6 +143,20 @@
       color: var(--ink);
       text-underline-offset: 0.18em;
     }
+    .flash {
+      width: min(36rem, 100%);
+      margin: 0;
+      text-align: center;
+      font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+    }
+    .flash a {
+      color: #fff;
+      text-decoration: underline;
+      text-underline-offset: 0.16em;
+    }
     @media (max-width: 640px) {
       .brand { font-size: 0.95rem; }
       .card { padding: 1.35rem 1.1rem 1.2rem; border-radius: 1.3rem; }
@@ -318,6 +332,7 @@
       <p id="status"></p>
       <p id="err" role="alert"></p>
     </section>
+    <p class="flash">Datei über <a href="https://utility.cfw.sh">Scooterhacking Utility</a> Flashen</p>
     <p class="notice">Diese Seite ist kostenlos!!! Wenn jemand dir dieses Display für Geld verkauft hat bitte melden bei: <a href="https://www.tiktok.com/@ant0ine211">tiktok.com/@ant0ine211</a></p>
   </main>
   <section class="gallery" aria-labelledby="gallery-title">
