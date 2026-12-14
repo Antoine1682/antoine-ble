@@ -1,0 +1,59 @@
+{
+ "description": "v9 decrypted image (RAW4TFT header 0x400 + payload). CONTAINS THE FULL FIRMWARE. Do not publish.",
+ "sha256": "a4adcdf78abfb416b90da8b520247c76a9ae9d1ae5797a40ba95519893df8126",
+ "length": 1888060,
+ "header_size": 1024,
+ "payload_load_address": "0x0C028400",
+ "address_to_file_offset": "file_offset = 0x400 + (address - 0x0C028400)",
+ "name_asset": {
+  "object": "bottom label image object 0x20012f6c (stock 'ninebot' logo), image descriptor in RAM 0x200055a4",
+  "format": "LZPI = 'L' + ZPI header + miniLZO(LZO1X) compressed 64x24 BGRA8888",
+  "slot_offset": 1884668,
+  "slot_offset_hex": "0x1cc1fc",
+  "slot_address": "0x0C1F41FC",
+  "slot_end_exclusive": 1886560,
+  "slot_end_exclusive_hex": "0x1cc960",
+  "slot_capacity": 1892,
+  "slot_note": "0x1cc1fc..0x1cc95c holds the v9 asset incl. length word (1888 B); 0x1cc95c..0x1cc960 are 4 zero padding bytes before the topo cave at 0x1cc960. Nothing branches or points into the slot except the two pointers below.",
+  "v9_asset_length_including_length_word": 1888,
+  "v9_core_len": 1883,
+  "v9_length_word_offset": 1886552,
+  "descriptor_data_pointer": {
+   "address": "0x0C1E9F10",
+   "file_offset": 1842960,
+   "file_offset_hex": "0x1c1f10",
+   "v9_value": "0x0C1F41FC",
+   "meaning": "flash init value of lv_img_dsc_t.data of RAM descriptor 0x200055a4; points to the 'L' byte"
+  },
+  "length_word_pointer": {
+   "address": "0x0C03A9B0",
+   "file_offset": 76208,
+   "file_offset_hex": "0x129b0",
+   "v9_value": "0x0C1F4958",
+   "meaning": "literal loaded by ldr @0x0C03A782; boot copies u32 at that address into lv_img_dsc_t.data_size of 0x200055a4; the word must equal core_len"
+  },
+  "descriptor_header_file_offset": 1842952,
+  "descriptor_header_value": "0x00000002 (cf=2 RAW_ALPHA; w/h filled at boot; leave unchanged)",
+  "descriptor_data_size_file_offset": 1842956,
+  "descriptor_data_size_value": "0 (filled at boot from the length word; leave unchanged)",
+  "width": 64,
+  "height": 24,
+  "pixel_format": "BGRA8888, 4 bytes/pixel, row-major, 6144 bytes uncompressed"
+ },
+ "recomputed_header_fields": {
+  "payload_size": {
+   "offset": 12,
+   "length": 4
+  },
+  "sparse_crc32": {
+   "offset": 16,
+   "length": 4
+  },
+  "md5_payload": {
+   "offset": 28,
+   "length": 16
+  }
+ },
+ "payload_end_address": "0xc1f4f3c",
+ "append_note": "If a new asset blob does not fit the slot, append it at the end of the file (address = payload end address 0x0C1F4F3C), update both pointers, pad with zeros until length % 8 == 4, and update payload size."
+}
